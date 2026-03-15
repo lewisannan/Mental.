@@ -1,0 +1,102 @@
+{% extends "mentalapp/base.html" %}
+{% load static %}
+
+{% block title %}MindWell — Your Mental Health Guide{% endblock %}
+{% block extra_css %}
+   <style>
+  .hero{background:linear-gradient(135deg,var(--deep) 0%,#2a4a42 60%,var(--sage) 100%);min-height:93vh;display:flex;align-items:center;position:relative;overflow:hidden}
+  .hero::before{content:'';position:absolute;inset:0;background:radial-gradient(ellipse 60% 60% at 80% 30%,rgba(111,173,160,.25) 0%,transparent 70%),radial-gradient(ellipse 40% 40% at 20% 70%,rgba(232,201,138,.12) 0%,transparent 60%)}
+
+  .hero-title{font-size:clamp(2.4rem,6vw,5rem);font-weight:900;line-height:1.05;color:#fff}
+  .hero-title span{color:var(--warm)}
+  .hero-sub{font-size:1.1rem;color:rgba(255,255,255,.72);max-width:520px;line-height:1.75}
+  .hero-badge{display:inline-block;background:rgba(232,201,138,.18);border:1px solid rgba(232,201,138,.45);color:var(--warm);font-size:.75rem;letter-spacing:.12em;text-transform:uppercase;padding:.32rem .9rem;border-radius:50px;margin-bottom:1.4rem}
+  .stat-box{background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.12);border-radius:16px;padding:1.3rem 1.5rem;text-align:center;backdrop-filter:blur(8px);transition:background .3s}
+  .stat-box:hover{background:rgba(255,255,255,.11)}
+  .stat-box .num{font-family:'Playfair Display',serif;font-size:2.1rem;font-weight:700;color:var(--warm)}
+  .stat-box .lbl{font-size:.8rem;color:rgba(255,255,255,.58);margin-top:.2rem}
+  #features{padding:100px 0;background:var(--cream)}
+  .feat-card{background:#fff;border-radius:20px;padding:2.2rem 2rem;height:100%;border:1px solid rgba(74,124,111,.1);text-decoration:none;display:block;transition:all .3s;color:inherit}
+  .feat-card:hover{box-shadow:0 16px 48px rgba(74,124,111,.15);transform:translateY(-5px);color:inherit}
+  .feat-icon{width:56px;height:56px;border-radius:16px;display:flex;align-items:center;justify-content:center;font-size:1.6rem;margin-bottom:1.2rem}
+  .feat-card h5{color:var(--deep);font-size:1.1rem;margin-bottom:.5rem}
+  .feat-card p{color:var(--muted);font-size:.9rem;line-height:1.65;margin:0}
+  .feat-card .arrow{margin-top:1rem;color:var(--sage);font-size:.9rem;font-weight:600}
+  .quote-strip{background:linear-gradient(135deg,var(--sage),var(--deep));padding:80px 0;text-align:center}
+  .quote-strip blockquote{font-family:'Playfair Display',serif;font-size:clamp(1.3rem,3.5vw,2rem);font-style:italic;color:#fff;max-width:720px;margin:0 auto 1.2rem;line-height:1.55}
+  .quote-strip cite{color:var(--warm);font-size:.88rem;letter-spacing:.06em}
+  #cta{padding:100px 0;background:#f0ebe0}
+  .cta-inner{background:#fff;border-radius:24px;padding:4rem 3rem;border:1px solid rgba(74,124,111,.12);max-width:680px;margin:0 auto;text-align:center;box-shadow:0 20px 60px rgba(74,124,111,.1)}
+  </style>
+  {% endblock %}
+
+{% block content %}
+<section class="hero">
+  <svg style="position:absolute;right:-80px;bottom:-60px;width:500px;opacity:.07;pointer-events:none" viewBox="0 0 600 600" xmlns="http://www.w3.org/2000/svg">
+    <path fill="#6fada0" d="M300,50C420,50 550,150 550,300C550,450 420,550 300,550C180,550 50,450 50,300C50,150 180,50 300,50Z"/>
+  </svg>
+  <div class="container position-relative">
+    <div class="row align-items-center gy-5">
+      <div class="col-lg-7">
+        <div class="hero-badge">Mental Health Awareness</div>
+        <h1 class="hero-title mb-4">Your Mind<br>Matters<br><span>More Than</span><br>You Know.</h1>
+        <p class="hero-sub mb-5">Mental health is the foundation of everything we think, feel, and do. Understanding it — and protecting it — is one of the most important steps you can take toward a fulfilling life.</p>
+        <div class="d-flex flex-wrap gap-3">
+          <a href="{% url 'mentalapp:about' %}" class="btn btn-warning">Explore the Guide</a>
+          <a href="{% url 'mentalapp:prevention' %}" class="btn btn-danger">Prevention Tips</a>
+        </div>
+      </div>
+      <div class="col-lg-5">
+        <div class="row g-3">
+          <div class="col-6"><div class="stat-box"><div class="num">1 in 4</div><div class="lbl">People affected globally each year</div></div></div>
+          <div class="col-6"><div class="stat-box"><div class="num">700M+</div><div class="lbl">People live with a mental disorder</div></div></div>
+          <div class="col-6"><div class="stat-box"><div class="num">75%</div><div class="lbl">Cases untreated in low-income regions</div></div></div>
+          <div class="col-6"><div class="stat-box"><div class="num">Treatable</div><div class="lbl">Most conditions respond to care &amp; support</div></div></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="features">
+  <div class="container">
+    <div class="row justify-content-center mb-5 text-center">
+      <div class="col-lg-7 reveal">
+        <span class="section-label">Explore MindWell</span>
+        <h2 class="section-title">Everything You Need to Know</h2>
+        <p class="text-muted mt-3" style="line-height:1.8">Navigate our comprehensive guide to understand, recognize, and protect your mental health — all in one place.</p>
+      </div>
+    </div>
+    <div class="row g-4">
+      <div class="col-md-6 col-lg-4 reveal"><a href="{% url 'mentalapp:about' %}" class="feat-card"><div class="feat-icon" style="background:rgba(74,124,111,.12);color:var(--sage)"><i class="bi bi-heart-pulse"></i></div><h5>What Is Mental Health?</h5><p>Understand the emotional, psychological, and social dimensions of mental well-being and why it forms the foundation of everything we do.</p><div class="arrow">Learn more <i class="bi bi-arrow-right"></i></div></a></div>
+      <div class="col-md-6 col-lg-4 reveal"><a href="{% url 'mentalapp:conditions' %}" class="feat-card"><div class="feat-icon" style="background:rgba(232,201,138,.22);color:#b5892a"><i class="bi bi-journal-medical"></i></div><h5>Common Conditions</h5><p>Learn about depression, anxiety, PTSD, bipolar disorder, OCD, schizophrenia, and other widely experienced mental health conditions.</p><div class="arrow">Learn more <i class="bi bi-arrow-right"></i></div></a></div>
+      <div class="col-md-6 col-lg-4 reveal"><a href="{% url 'mentalapp:signs' %}" class="feat-card"><div class="feat-icon" style="background:rgba(232,165,152,.2);color:#b5554a"><i class="bi bi-exclamation-triangle"></i></div><h5>Warning Signs</h5><p>Recognize early emotional, cognitive, behavioral, and physical signs — in yourself and in people you care about — before they escalate.</p><div class="arrow">Learn more <i class="bi bi-arrow-right"></i></div></a></div>
+      <div class="col-md-6 col-lg-4 reveal"><a href="{% url 'mentalapp:prevention' %}" class="feat-card"><div class="feat-icon" style="background:rgba(100,149,237,.14);color:#4169a8"><i class="bi bi-shield-check"></i></div><h5>Prevention Strategies</h5><p>Discover 10 evidence-based lifestyle habits and practical strategies that protect and strengthen your long-term mental well-being.</p><div class="arrow">Learn more <i class="bi bi-arrow-right"></i></div></a></div>
+      <div class="col-md-6 col-lg-4 reveal"><a href="{% url 'mentalapp:selfcare' %}" class="feat-card"><div class="feat-icon" style="background:rgba(111,173,160,.18);color:var(--sage-lt)"><i class="bi bi-stars"></i></div><h5>Self-Care Guide</h5><p>Practical daily strategies for body, mind, social connection, and spiritual well-being — build sustainable habits that genuinely work.</p><div class="arrow">Learn more <i class="bi bi-arrow-right"></i></div></a></div>
+      <div class="col-md-6 col-lg-4 reveal"><a href="{% url 'mentalapp:resources' %}" class="feat-card"><div class="feat-icon" style="background:rgba(232,165,152,.25);color:#a84848"><i class="bi bi-telephone-heart"></i></div><h5>Find Help &amp; Resources</h5><p>Therapists, crisis hotlines, mental health apps, support groups, and trusted online resources — find the support you deserve right now.</p><div class="arrow">Learn more <i class="bi bi-arrow-right"></i></div></a></div>
+    </div>
+  </div>
+</section>
+
+<div class="quote-strip reveal">
+  <div class="container">
+    <i class="bi bi-quote" style="font-size:2.5rem;color:rgba(255,255,255,.18);display:block;margin-bottom:1rem"></i>
+    <blockquote>"There is no health without mental health."</blockquote>
+    <cite>— World Health Organization</cite>
+  </div>
+</div>
+
+<section id="cta">
+  <div class="container">
+    <div class="cta-inner reveal">
+      <i class="bi bi-heart" style="font-size:2.5rem;color:var(--blush);display:block;margin-bottom:1rem"></i>
+      <h3 style="font-size:1.8rem;color:var(--deep)">You Don't Have to Face This Alone</h3>
+      <p class="text-muted mt-3 mb-4" style="line-height:1.75;font-size:1rem">Whether you're learning for yourself or for someone you love — knowledge is the first step. Join our community and take your mental wellness journey seriously.</p>
+      <div class="d-flex justify-content-center gap-3 flex-wrap">
+          <a href="{% url 'mentalapp:register' %}" style="background:rgba(0, 255, 85, 0.1);color:var(--sage);border-radius:50px;padding:.72rem 1.8rem;text-decoration:none;font-size:.93rem;display:inline-block">Create Free Account</a>
+        <a href="{% url 'mentalapp:about' %}" style="background:rgba(74,124,111,.1);color:var(--sage);border-radius:50px;padding:.72rem 1.8rem;text-decoration:none;font-size:.93rem;display:inline-block">Explore the Guide</a>
+      </div>
+    </div>
+  </div>
+</section>
+{% endblock %}

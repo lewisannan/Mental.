@@ -1,0 +1,82 @@
+{% extends "mentalapp/base.html" %}
+{% load static %}
+{% block title %}About Mental Health — MindWell}{% endblock %}
+{% block nav_about %}active-page{% endblock %}
+{% block extra_css %}
+    <style>
+  .info-card{background:#fff;border-radius:20px;padding:2rem;height:100%;border:1px solid rgba(74,124,111,.12);transition:all .3s}
+  .info-card:hover{box-shadow:0 12px 40px rgba(74,124,111,.15);transform:translateY(-4px)}
+  .ic-wrap{width:52px;height:52px;border-radius:14px;display:flex;align-items:center;justify-content:center;font-size:1.5rem;margin-bottom:1rem}
+  .ic-green{background:rgba(74,124,111,.12);color:var(--sage)}
+  .ic-warm{background:rgba(232,201,138,.25);color:#b5892a}
+  .ic-blush{background:rgba(232,165,152,.2);color:#b5554a}
+  .ic-blue{background:rgba(100,149,237,.15);color:#4169a8}
+  .awareness-item{margin-bottom:1.4rem}
+  .awareness-item .lbl{display:flex;justify-content:space-between;font-size:.88rem;margin-bottom:.4rem}
+  .progress{height:10px;border-radius:50px;background:rgba(74,124,111,.12)}
+  .progress-bar{border-radius:50px;background:linear-gradient(90deg,var(--sage),var(--sage-lt));width:0;transition:width 1.2s cubic-bezier(.4,0,.2,1)}
+  .accordion-item{background:#fff;border:1px solid rgba(74,124,111,.15)!important;border-radius:12px!important;margin-bottom:.7rem;overflow:hidden}
+  .accordion-button{font-family:'DM Sans',sans-serif;font-weight:500;color:var(--deep);background:#fff}
+  .accordion-button:not(.collapsed){background:rgba(74,124,111,.08);color:var(--sage);box-shadow:none}
+  .accordion-body{font-size:.92rem;color:var(--muted);line-height:1.75}
+  #what{background:var(--cream);padding:90px 0}
+  #mission{background:var(--deep);padding:90px 0}
+  .mission-pill{background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.1);border-radius:16px;padding:1.8rem;text-align:center;transition:all .3s}
+  .mission-pill:hover{background:rgba(111,173,160,.18);border-color:var(--sage-lt)}
+  .mission-pill i{font-size:2rem;color:var(--warm);display:block;margin-bottom:.8rem}
+  .mission-pill h5{color:#fff;font-size:1rem;margin-bottom:.4rem}
+  .mission-pill p{color:rgba(255,255,255,.58);font-size:.86rem;margin:0;line-height:1.6}
+    </style>
+{% endblock %}
+{% block content %}
+<div class="page-hero">
+  <div class="container position-relative">
+    <span class="badge-pill">Foundation</span>
+    <h1>What Is Mental Health?</h1>
+    <p>Mental health encompasses our emotional, psychological, and social well-being — shaping how we think, feel, act, and relate at every stage of life.</p>
+  </div>
+</div>
+<section id="what">
+  <div class="container">
+    <div class="row justify-content-center mb-5 text-center"><div class="col-lg-7 reveal"><span class="section-label">The Three Pillars</span><h2 class="section-title">The Building Blocks of Mental Health</h2><p class="text-muted mt-3" style="line-height:1.8">Mental health is not simply the absence of mental illness — it's a dynamic state of overall well-being across three interconnected dimensions.</p></div></div>
+    <div class="row g-4">
+      <div class="col-md-6 col-lg-3 reveal"><div class="info-card"><div class="ic-wrap ic-green"><i class="bi bi-heart-pulse"></i></div><h5>Emotional Well-being</h5><p class="text-muted" style="font-size:.9rem;line-height:1.65;margin-top:.5rem">The ability to understand and manage your emotions, including coping with the normal stresses of life in a productive, healthy way.</p></div></div>
+      <div class="col-md-6 col-lg-3 reveal"><div class="info-card"><div class="ic-wrap ic-warm"><i class="bi bi-gear"></i></div><h5>Psychological Function</h5><p class="text-muted" style="font-size:.9rem;line-height:1.65;margin-top:.5rem">Your capacity to think clearly, learn, make decisions, and adapt to change — core cognitive skills needed to function effectively each day.</p></div></div>
+      <div class="col-md-6 col-lg-3 reveal"><div class="info-card"><div class="ic-wrap ic-blush"><i class="bi bi-people"></i></div><h5>Social Well-being</h5><p class="text-muted" style="font-size:.9rem;line-height:1.65;margin-top:.5rem">The ability to form healthy relationships, contribute to community, and feel genuinely connected to the people and world around you.</p></div></div>
+      <div class="col-md-6 col-lg-3 reveal"><div class="info-card"><div class="ic-wrap ic-blue"><i class="bi bi-arrow-repeat"></i></div><h5>A Spectrum, Not Binary</h5><p class="text-muted" style="font-size:.9rem;line-height:1.65;margin-top:.5rem">Mental health is a dynamic spectrum that can shift with life circumstances, stress, support, and care — not a fixed state.</p></div></div>
+    </div>
+    <div class="row mt-5 pt-3 align-items-start g-5">
+      <div class="col-lg-6 reveal">
+        <h3 style="font-size:1.8rem;color:var(--deep);margin-bottom:1.5rem">Global Awareness Snapshot</h3>
+        <div class="awareness-item"><div class="lbl"><span>Anxiety Disorders</span><span>301M affected</span></div><div class="progress"><div class="progress-bar" data-w="90%"></div></div></div>
+        <div class="awareness-item"><div class="lbl"><span>Depression</span><span>280M affected</span></div><div class="progress"><div class="progress-bar" data-w="82%"></div></div></div>
+        <div class="awareness-item"><div class="lbl"><span>PTSD</span><span>70M affected</span></div><div class="progress"><div class="progress-bar" data-w="55%"></div></div></div>
+        <div class="awareness-item"><div class="lbl"><span>Bipolar Disorder</span><span>40M affected</span></div><div class="progress"><div class="progress-bar" data-w="40%"></div></div></div>
+        <div class="awareness-item"><div class="lbl"><span>Schizophrenia</span><span>24M affected</span></div><div class="progress"><div class="progress-bar" data-w="28%"></div></div></div>
+      </div>
+      <div class="col-lg-6 reveal">
+        <div class="accordion" id="faqAccordion">
+          <div class="accordion-item"><h2 class="accordion-header"><button class="accordion-button" data-bs-toggle="collapse" data-bs-target="#faq1">Is mental illness the same as mental health?</button></h2><div id="faq1" class="accordion-collapse collapse show" data-bs-parent="#faqAccordion"><div class="accordion-body">No. Mental health refers to your overall psychological well-being. Mental illness refers to specific diagnosed conditions.</div></div></div>
+          <div class="accordion-item"><h2 class="accordion-header"><button class="accordion-button collapsed" data-bs-toggle="collapse" data-bs-target="#faq2">Can mental health change over time?</button></h2><div id="faq2" class="accordion-collapse collapse" data-bs-parent="#faqAccordion"><div class="accordion-body">Absolutely. It can improve with proper support, lifestyle changes, therapy, and treatment.</div></div></div>
+          <div class="accordion-item"><h2 class="accordion-header"><button class="accordion-button collapsed" data-bs-toggle="collapse" data-bs-target="#faq3">Is seeking help a sign of weakness?</button></h2><div id="faq3" class="accordion-collapse collapse" data-bs-parent="#faqAccordion"><div class="accordion-body">Not at all. Seeking help is one of the most courageous things a person can do.</div></div></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+<section id="mission">
+  <div class="container">
+    <div class="row justify-content-center mb-5 text-center"><div class="col-lg-7 reveal"><span class="section-label" style="color:var(--sage-lt)">Our Mission</span><h2 class="section-title text-white">Why MindWell Exists</h2></div></div>
+    <div class="row g-3">
+      <div class="col-md-6 col-lg-3 reveal"><div class="mission-pill"><i class="bi bi-book-open"></i><h5>Education</h5><p>Providing clear, evidence-based information about mental health to reduce stigma worldwide.</p></div></div>
+      <div class="col-md-6 col-lg-3 reveal"><div class="mission-pill"><i class="bi bi-shield-heart"></i><h5>Prevention</h5><p>Equipping people with practical strategies to protect mental well-being before crises arise.</p></div></div>
+      <div class="col-md-6 col-lg-3 reveal"><div class="mission-pill"><i class="bi bi-people-fill"></i><h5>Community</h5><p>Building a safe space where people feel less alone and more connected to genuine support.</p></div></div>
+      <div class="col-md-6 col-lg-3 reveal"><div class="mission-pill"><i class="bi bi-compass"></i><h5>Direction</h5><p>Connecting individuals to the right professional resources and tools for their unique needs.</p></div></div>
+    </div>
+  </div>
+</section>
+{% endblock %}
+{% block extra_js %}
+  const barObs=new IntersectionObserver(entries=>{entries.forEach(e=>{if(e.isIntersecting){const el=e.target;setTimeout(()=>el.style.width=el.dataset.w,200);barObs.unobserve(el)}});}},{threshold:.3});
+  document.querySelectorAll('.progress-bar[data-w]').forEach(b=>barObs.observe(b));
+{% endblock %}

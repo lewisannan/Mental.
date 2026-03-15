@@ -1,0 +1,88 @@
+{% extends "mentalapp/base.html" %}
+{% load static %}
+{% block title %}Warning Signs — MindWell{% endblock %}
+{% block nav_signs %}active-page{% endblock %}
+{% block extra_css %}
+    <style>
+  #signs{padding:90px 0;background:#f0ebe0}
+  .sign-row{border-left:3px solid var(--sage);padding:.85rem 1.2rem;margin-bottom:.8rem;background:#fff;border-radius:0 12px 12px 0;display:flex;align-items:flex-start;gap:.75rem;transition:border-color .3s}
+  .sign-row:hover{border-color:var(--blush)}
+  .sign-row i{color:var(--sage);font-size:1.1rem;margin-top:2px;flex-shrink:0}
+  .sign-row p{margin:0;font-size:.92rem;line-height:1.55}
+  .category-head{font-size:.88rem;letter-spacing:.08em;text-transform:uppercase;color:var(--sage);font-weight:600;margin-bottom:1rem;display:block;padding-bottom:.5rem;border-bottom:2px solid rgba(74,124,111,.18)}
+  #crisis{background:var(--deep);padding:80px 0}
+  .crisis-box{background:rgba(232,165,152,.15);border:1.5px solid rgba(232,165,152,.4);border-radius:20px;padding:2.5rem}
+  .crisis-num{font-family:'Playfair Display',serif;font-size:3.5rem;font-weight:900;color:var(--warm);line-height:1}
+  #action{background:var(--cream);padding:90px 0}
+  .step-card{background:#fff;border-radius:16px;padding:1.8rem;border:1px solid rgba(74,124,111,.12);display:flex;gap:1.2rem;align-items:flex-start;transition:all .3s}
+  .step-card:hover{box-shadow:0 10px 32px rgba(74,124,111,.13);transform:translateY(-3px)}
+  .step-num{font-family:'Playfair Display',serif;font-size:2rem;font-weight:900;color:rgba(74,124,111,.2);flex-shrink:0;line-height:1}
+</style>
+{% endblock %}
+{% block content %}
+<div class="page-hero">
+  <div class="container position-relative">
+    <span class="badge-pill">Recognition</span>
+    <h1>Warning Signs to Watch For</h1>
+    <p>Recognizing early signs — in yourself or someone you care about — is the first and most important step toward getting the right help.</p>
+  </div>
+</div>
+<section id="signs">
+  <div class="container">
+    <div class="row justify-content-center mb-5 text-center"><div class="col-lg-7 reveal"><span class="section-label">Signs &amp; Symptoms</span><h2 class="section-title">What to Watch For</h2></div></div>
+    <div class="row g-4">
+      <div class="col-lg-6 reveal">
+        <span class="category-head"><i class="bi bi-brain me-2"></i>Emotional &amp; Cognitive Signs</span>
+        <div class="sign-row"><i class="bi bi-dot"></i><p>Persistent sadness, hopelessness, or emptiness that doesn't lift after several weeks</p></div>
+        <div class="sign-row"><i class="bi bi-dot"></i><p>Extreme mood swings — uncontrollable highs and lows that disrupt daily life</p></div>
+        <div class="sign-row"><i class="bi bi-dot"></i><p>Excessive worry, fear, or feeling constantly on edge without clear cause</p></div>
+        <div class="sign-row"><i class="bi bi-dot"></i><p>Difficulty concentrating, remembering things, or making even simple decisions</p></div>
+        <div class="sign-row"><i class="bi bi-dot"></i><p>Thoughts of self-harm or feelings that life is not worth living</p></div>
+        <div class="sign-row"><i class="bi bi-dot"></i><p>Intense feelings of guilt, shame, or worthlessness that feel disproportionate</p></div>
+      </div>
+      <div class="col-lg-6 reveal">
+        <span class="category-head"><i class="bi bi-person-standing me-2"></i>Behavioral &amp; Physical Signs</span>
+        <div class="sign-row"><i class="bi bi-dot"></i><p>Withdrawing from friends, family, and activities you once found meaningful</p></div>
+        <div class="sign-row"><i class="bi bi-dot"></i><p>Significant changes in sleep — far too much or struggling to sleep at all</p></div>
+        <div class="sign-row"><i class="bi bi-dot"></i><p>Notable changes in appetite or weight without an intentional dietary change</p></div>
+        <div class="sign-row"><i class="bi bi-dot"></i><p>Increased use of alcohol, drugs, or other substances as a way to cope</p></div>
+        <div class="sign-row"><i class="bi bi-dot"></i><p>Declining performance at work, school, or in daily responsibilities</p></div>
+        <div class="sign-row"><i class="bi bi-dot"></i><p>Neglecting personal hygiene or basic self-care for extended periods</p></div>
+      </div>
+    </div>
+  </div>
+</section>
+<section id="crisis">
+  <div class="container">
+    <div class="row justify-content-center">
+      <div class="col-lg-9 reveal">
+        <div class="crisis-box">
+          <div class="row align-items-center gy-4">
+            <div class="col-md-4 text-center">
+              <i class="bi bi-telephone-fill" style="font-size:2.5rem;color:var(--blush);display:block;margin-bottom:.5rem"></i>
+              <div class="crisis-num">988</div>
+              <p style="color:rgba(255,255,255,.7);font-size:.85rem;margin-top:.3rem">Suicide &amp; Crisis Lifeline (US)</p>
+            </div>
+            <div class="col-md-8">
+              <h4 style="color:#fff;font-size:1.3rem;margin-bottom:.6rem">If you or someone is in crisis right now:</h4>
+              <p style="color:rgba(255,255,255,.68);font-size:.92rem;line-height:1.7;margin-bottom:1rem">Contact a crisis helpline immediately. Dial <strong style="color:var(--warm)">988</strong> in the US, or reach out to your local emergency services or mental health crisis line.</p>
+              <a href="{% url 'mentalapp:resources' %}" class="btn-sage" style="font-size:.88rem;padding:.6rem 1.5rem">View All Crisis Resources</a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+<section id="action">
+  <div class="container">
+    <div class="row justify-content-center mb-5 text-center"><div class="col-lg-7 reveal"><span class="section-label">Taking Action</span><h2 class="section-title">What to Do If You Notice These Signs</h2></div></div>
+    <div class="row g-3">
+      <div class="col-md-6 col-lg-3 reveal"><div class="step-card"><div class="step-num">01</div><div><h5>Don't Dismiss It</h5><p>Take what you're observing seriously. Trusting your instincts when something feels wrong is a strength.</p></div></div></div>
+      <div class="col-md-6 col-lg-3 reveal"><div class="step-card"><div class="step-num">02</div><div><h5>Talk Openly</h5><p>Approach them with genuine curiosity and compassion — not judgment. Ask directly how they're feeling.</p></div></div></div>
+      <div class="col-md-6 col-lg-3 reveal"><div class="step-card"><div class="step-num">03</div><div><h5>Seek Professional Help</h5><p>Encourage a visit to a doctor, therapist, or mental health professional who can properly assess the situation.</p></div></div></div>
+      <div class="col-md-6 col-lg-3 reveal"><div class="step-card"><div class="step-num">04</div><div><h5>Stay Connected</h5><p>Regular check-ins and emotional presence matter enormously in recovery. Don't disappear after the first conversation.</p></div></div></div>
+    </div>
+  </div>
+</section>
+{% endblock %}

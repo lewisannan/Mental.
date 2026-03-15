@@ -1,0 +1,68 @@
+{% extends "mentalapp/base.html" %}
+{% load static %}
+{% block title %}Mental Health Conditions — MindWell{% endblock %}
+{% block nav_conditions %}active-page{% endblock %}
+{% block extra_css %}
+    <style>
+  #conditions{background:var(--deep);padding:90px 0}
+  .cond-pill{background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.1);border-radius:16px;padding:1.8rem;height:100%;transition:all .3s;cursor:default}
+  .cond-pill:hover{background:rgba(111,173,160,.18);border-color:var(--sage-lt);transform:translateY(-3px)}
+  .cond-pill h5{color:var(--warm);font-size:1.05rem;margin-bottom:.6rem}
+  .cond-pill p{color:rgba(255,255,255,.62);font-size:.88rem;margin:0;line-height:1.65}
+  .cond-tag{display:inline-block;font-size:.72rem;letter-spacing:.08em;text-transform:uppercase;background:rgba(111,173,160,.2);color:var(--sage-lt);border-radius:50px;padding:.2rem .65rem;margin-bottom:.8rem}
+  #facts{background:#f0ebe0;padding:90px 0}
+  .fact-card{background:#fff;border-radius:20px;padding:2rem;height:100%;border:1px solid rgba(74,124,111,.1);text-align:center;transition:all .3s}
+  .fact-card:hover{box-shadow:0 12px 36px rgba(74,124,111,.14);transform:translateY(-4px)}
+  .fact-card .big{font-family:'Playfair Display',serif;font-size:2.8rem;font-weight:900;color:var(--sage);line-height:1;margin-bottom:.5rem}
+  .fact-card p{color:var(--muted);font-size:.9rem;line-height:1.6;margin:0}
+  #note{background:var(--cream);padding:80px 0}
+  .note-box{background:linear-gradient(135deg,rgba(74,124,111,.1),rgba(111,173,160,.08));border:1.5px solid rgba(74,124,111,.2);border-radius:20px;padding:3rem;text-align:center}
+    </style>
+
+{% endblock %}
+{% block content %}
+<div class="page-hero">
+  <div class="container position-relative">
+    <span class="badge-pill">Conditions</span>
+    <h1>Common Mental Health Conditions</h1>
+    <p>Mental health conditions are more common than most people realize. Understanding them reduces stigma and helps people seek help sooner.</p>
+  </div>
+</div>
+<section id="conditions">
+  <div class="container">
+    <div class="row justify-content-center mb-5 text-center"><div class="col-lg-7 reveal"><span class="section-label" style="color:var(--sage-lt)">9 Key Conditions</span><h2 class="section-title text-white">Recognized Mental Health Conditions</h2></div></div>
+    <div class="row g-3">
+      <div class="col-md-6 col-lg-4 reveal"><div class="cond-pill"><span class="cond-tag">Mood</span><h5><i class="bi bi-cloud-rain me-2"></i>Depression</h5><p>Persistent sadness, loss of interest, fatigue, and difficulty functioning. Affects 280 million people globally.</p></div></div>
+      <div class="col-md-6 col-lg-4 reveal"><div class="cond-pill"><span class="cond-tag">Anxiety</span><h5><i class="bi bi-lightning me-2"></i>Anxiety Disorders</h5><p>Excessive worry, fear, or panic that interferes with daily life. Includes GAD, social anxiety, panic disorder.</p></div></div>
+      <div class="col-md-6 col-lg-4 reveal"><div class="cond-pill"><span class="cond-tag">Mood</span><h5><i class="bi bi-arrow-left-right me-2"></i>Bipolar Disorder</h5><p>Episodes of extreme mood swings — from manic highs to depressive lows — affecting sleep, energy, and behavior.</p></div></div>
+      <div class="col-md-6 col-lg-4 reveal"><div class="cond-pill"><span class="cond-tag">Trauma</span><h5><i class="bi bi-exclamation-triangle me-2"></i>PTSD</h5><p>Post-traumatic stress disorder develops after exposure to a traumatic event, causing flashbacks and severe anxiety.</p></div></div>
+      <div class="col-md-6 col-lg-4 reveal"><div class="cond-pill"><span class="cond-tag">Obsessive</span><h5><i class="bi bi-repeat me-2"></i>OCD</h5><p>Recurring, unwanted thoughts (obsessions) and repetitive behaviors (compulsions) that feel impossible to control.</p></div></div>
+      <div class="col-md-6 col-lg-4 reveal"><div class="cond-pill"><span class="cond-tag">Psychosis</span><h5><i class="bi bi-diagram-3 me-2"></i>Schizophrenia</h5><p>A serious disorder affecting thinking, feelings, and behavior. May include hallucinations and delusions.</p></div></div>
+      <div class="col-md-6 col-lg-4 reveal"><div class="cond-pill"><span class="cond-tag">Behavioral</span><h5><i class="bi bi-egg me-2"></i>Eating Disorders</h5><p>Conditions like anorexia, bulimia, and binge-eating disorder involve distorted relationships with food and body image.</p></div></div>
+      <div class="col-md-6 col-lg-4 reveal"><div class="cond-pill"><span class="cond-tag">Neurodevelopmental</span><h5><i class="bi bi-puzzle me-2"></i>ADHD</h5><p>Affects focus, impulse control, and energy regulation. Common in children and often continues into adulthood.</p></div></div>
+      <div class="col-md-6 col-lg-4 reveal"><div class="cond-pill"><span class="cond-tag">Personality</span><h5><i class="bi bi-shield-exclamation me-2"></i>Borderline Personality</h5><p>Intense emotional swings, unstable relationships, impulsive behavior, and an unstable sense of self.</p></div></div>
+    </div>
+  </div>
+</section>
+<section id="facts">
+  <div class="container">
+    <div class="row justify-content-center mb-5 text-center"><div class="col-lg-7 reveal"><span class="section-label">Key Facts</span><h2 class="section-title">The Scale of Mental Health</h2></div></div>
+    <div class="row g-4">
+      <div class="col-md-6 col-lg-3 reveal"><div class="fact-card"><div class="big">970M</div><p>People worldwide live with a mental health or substance use disorder</p></div></div>
+      <div class="col-md-6 col-lg-3 reveal"><div class="fact-card"><div class="big">1 in 8</div><p>People globally live with a mental disorder, according to WHO data</p></div></div>
+      <div class="col-md-6 col-lg-3 reveal"><div class="fact-card"><div class="big">50%</div><p>Of all mental health conditions begin by age 14 — early support is critical</p></div></div>
+      <div class="col-md-6 col-lg-3 reveal"><div class="fact-card"><div class="big">$1T</div><p>Estimated annual cost to the global economy from depression and anxiety</p></div></div>
+    </div>
+  </div>
+</section>
+<section id="note">
+  <div class="container">
+    <div class="note-box reveal">
+      <i class="bi bi-info-circle" style="font-size:2.4rem;color:var(--sage);display:block;margin-bottom:1rem"></i>
+      <h3 style="color:var(--deep);font-size:1.6rem">Diagnosis Is a Medical Matter</h3>
+      <p class="text-muted mt-3 mb-4" style="max-width:580px;margin:1rem auto 1.5rem;line-height:1.75">Only a qualified mental health professional can diagnose a condition. If you recognize signs in yourself or others, please seek professional guidance.</p>
+      <a href="{% url 'mentalapp:resources' %}" class="btn-sage">Find Professional Resources</a>
+    </div>
+  </div>
+</section>
+{% endblock %}

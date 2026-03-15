@@ -1,0 +1,100 @@
+{% extends "mentalapp/base.html" %}
+{% load static %}
+{% block title %}Self-Care Guide — MindWell{% endblock %}
+{% block nav_selfcare %}active-page{% endblock %}
+{% block extra_css %}
+    <style>
+  #selfcare{background:var(--deep);padding:90px 0}
+  #selfcare .nav-pills .nav-link{border-radius:50px;color:rgba(255,255,255,.6);font-size:.88rem;padding:.5rem 1.5rem;border:1px solid transparent;transition:all .25s}
+  #selfcare .nav-pills .nav-link.active,#selfcare .nav-pills .nav-link:hover{background:var(--sage);color:#fff}
+  .tab-item{background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.08);border-radius:16px;padding:1.4rem;display:flex;gap:1rem;align-items:flex-start;margin-bottom:.9rem;transition:background .25s}
+  .tab-item:hover{background:rgba(111,173,160,.15)}
+  .tab-item i{font-size:1.5rem;color:var(--warm);flex-shrink:0;margin-top:2px}
+  .tab-item h6{color:#fff;margin-bottom:.25rem;font-size:.97rem}
+  .tab-item p{color:rgba(255,255,255,.56);font-size:.86rem;margin:0;line-height:1.6}
+  #habits{background:var(--cream);padding:90px 0}
+  .habit-card{background:#fff;border-radius:20px;padding:2rem;height:100%;border:1px solid rgba(74,124,111,.1);transition:all .3s}
+  .habit-card:hover{box-shadow:0 12px 36px rgba(74,124,111,.14);transform:translateY(-4px)}
+  .habit-icon{width:48px;height:48px;border-radius:14px;display:flex;align-items:center;justify-content:center;font-size:1.4rem;margin-bottom:1rem}
+  #checklist{background:#f0ebe0;padding:90px 0}
+  .check-item{background:#fff;border-radius:12px;padding:1rem 1.4rem;border:1px solid rgba(74,124,111,.12);display:flex;align-items:center;gap:1rem;margin-bottom:.65rem;transition:all .25s}
+  .check-item:hover{border-color:var(--sage);background:rgba(74,124,111,.04)}
+  .check-item i{color:var(--sage);font-size:1rem;flex-shrink:0}
+  .check-item span{font-size:.92rem}
+    </style>
+
+{% endblock %}
+{% block content %}
+<div class="page-hero">
+  <div class="container position-relative">
+    <span class="badge-pill">Daily Practice</span>
+    <h1>Self-Care Strategies</h1>
+    <p>Self-care is not selfish — it is the essential maintenance your mind needs to function at its best.</p>
+  </div>
+</div>
+<section id="selfcare">
+  <div class="container">
+    <ul class="nav nav-pills justify-content-center mb-5 flex-wrap gap-2 reveal" id="selfcareTabs">
+      <li class="nav-item"><button class="nav-link active" data-bs-toggle="pill" data-bs-target="#tab-body"><i class="bi bi-heart-pulse me-1"></i>Body</button></li>
+      <li class="nav-item"><button class="nav-link" data-bs-toggle="pill" data-bs-target="#tab-mind"><i class="bi bi-brain me-1"></i>Mind</button></li>
+      <li class="nav-item"><button class="nav-link" data-bs-toggle="pill" data-bs-target="#tab-social"><i class="bi bi-people me-1"></i>Social</button></li>
+      <li class="nav-item"><button class="nav-link" data-bs-toggle="pill" data-bs-target="#tab-spirit"><i class="bi bi-stars me-1"></i>Spirit &amp; Purpose</button></li>
+    </ul>
+    <div class="tab-content reveal">
+      <div class="tab-pane fade show active" id="tab-body">
+        <div class="row g-3">
+          <div class="col-md-6"><div class="tab-item"><i class="bi bi-moon-stars"></i><div><h6>Consistent Sleep Schedule</h6><p>Go to bed and wake at the same time daily, even on weekends, to regulate your circadian rhythm.</p></div></div><div class="tab-item"><i class="bi bi-bicycle"></i><div><h6>Daily Physical Movement</h6><p>Walk, cycle, swim, dance — any movement counts. Aim for at least 150 minutes of moderate activity per week.</p></div></div></div>
+          <div class="col-md-6"><div class="tab-item"><i class="bi bi-cup-straw"></i><div><h6>Hydration &amp; Balanced Nutrition</h6><p>Drink adequate water and eat regular, balanced meals. Skipping meals can heighten anxiety and irritability.</p></div></div><div class="tab-item"><i class="bi bi-wind"></i><div><h6>Breathwork &amp; Relaxation</h6><p>Practice diaphragmatic breathing to activate the parasympathetic nervous system and reduce stress.</p></div></div></div>
+        </div>
+      </div>
+      <div class="tab-pane fade" id="tab-mind">
+        <div class="row g-3">
+          <div class="col-md-6"><div class="tab-item"><i class="bi bi-journal-text"></i><div><h6>Journaling</h6><p>Write your thoughts and feelings. Externalizing thoughts reduces their emotional charge and builds self-insight.</p></div></div><div class="tab-item"><i class="bi bi-book"></i><div><h6>Continuous Learning</h6><p>Read, solve puzzles, or learn a new skill. Keeping your brain engaged builds cognitive resilience.</p></div></div></div>
+          <div class="col-md-6"><div class="tab-item"><i class="bi bi-braces"></i><div><h6>Cognitive Reframing</h6><p>Challenge negative thought patterns by questioning their validity and replacing catastrophic thinking with balanced perspectives.</p></div></div><div class="tab-item"><i class="bi bi-phone-flip"></i><div><h6>Scheduled Digital Detox</h6><p>Designate intentional phone-free hours each day. Constant screen stimulation keeps cortisol chronically elevated.</p></div></div></div>
+        </div>
+      </div>
+      <div class="tab-pane fade" id="tab-social">
+        <div class="row g-3">
+          <div class="col-md-6"><div class="tab-item"><i class="bi bi-chat-heart"></i><div><h6>Open, Honest Conversations</h6><p>Talk honestly about how you're feeling with trusted people. Vulnerability builds deeper connections.</p></div></div><div class="tab-item"><i class="bi bi-people-fill"></i><div><h6>Community Involvement</h6><p>Join groups or causes that align with your values. Belonging to a community provides shared purpose and support.</p></div></div></div>
+          <div class="col-md-6"><div class="tab-item"><i class="bi bi-hand-thumbs-up"></i><div><h6>Volunteer &amp; Give Back</h6><p>Helping others activates the brain's reward pathways and shifts focus outward — reducing rumination.</p></div></div><div class="tab-item"><i class="bi bi-shield-check"></i><div><h6>Set Healthy Boundaries</h6><p>Learn to say no without guilt. Protecting your time and energy is a fundamental act of self-respect.</p></div></div></div>
+        </div>
+      </div>
+      <div class="tab-pane fade" id="tab-spirit">
+        <div class="row g-3">
+          <div class="col-md-6"><div class="tab-item"><i class="bi bi-star"></i><div><h6>Daily Gratitude Practice</h6><p>Write three specific things you're grateful for each morning. Over time this measurably retrains the brain.</p></div></div><div class="tab-item"><i class="bi bi-tree"></i><div><h6>Time in Nature</h6><p>Even 20 minutes in natural settings significantly lowers cortisol and improves mood and attention.</p></div></div></div>
+          <div class="col-md-6"><div class="tab-item"><i class="bi bi-palette"></i><div><h6>Creative Expression</h6><p>Art, music, writing, cooking — creativity is a therapeutic outlet that helps process complex emotions.</p></div></div><div class="tab-item"><i class="bi bi-compass"></i><div><h6>Live with Intention</h6><p>Clarify your core values and align your daily choices with them. Purpose is one of the strongest protectors of mental health.</p></div></div></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+<section id="habits">
+  <div class="container">
+    <div class="row justify-content-center mb-5 text-center"><div class="col-lg-7 reveal"><span class="section-label">Habit Science</span><h2 class="section-title">How to Build Lasting Self-Care Habits</h2></div></div>
+    <div class="row g-4">
+      <div class="col-md-6 col-lg-4 reveal"><div class="habit-card"><div class="habit-icon" style="background:rgba(74,124,111,.12);color:var(--sage)"><i class="bi bi-1-circle"></i></div><h5>Start Absurdly Small</h5><p>Begin with 2-minute versions of habits. Small wins build momentum that leads to lasting change.</p></div></div>
+      <div class="col-md-6 col-lg-4 reveal"><div class="habit-card"><div class="habit-icon" style="background:rgba(232,201,138,.22);color:#b5892a"><i class="bi bi-link"></i></div><h5>Stack onto Existing Habits</h5><p>Attach new habits to established ones. This leverages existing neural pathways to embed new behaviors.</p></div></div>
+      <div class="col-md-6 col-lg-4 reveal"><div class="habit-card"><div class="habit-icon" style="background:rgba(232,165,152,.2);color:#b5554a"><i class="bi bi-calendar-check"></i></div><h5>Track Consistently</h5><p>A simple tracker creates a visual chain. The psychological drive not to "break the chain" is powerful.</p></div></div>
+      <div class="col-md-6 col-lg-4 reveal"><div class="habit-card"><div class="habit-icon" style="background:rgba(100,149,237,.14);color:#4169a8"><i class="bi bi-people"></i></div><h5>Find an Accountability Partner</h5><p>Social accountability dramatically increases follow-through on goals and commitments.</p></div></div>
+      <div class="col-md-6 col-lg-4 reveal"><div class="habit-card"><div class="habit-icon" style="background:rgba(111,173,160,.18);color:var(--sage-lt)"><i class="bi bi-shield-x"></i></div><h5>Plan for Obstacles</h5><p>Ask yourself "when X happens, I will do Y." Pre-deciding responses to obstacles predicts habit success.</p></div></div>
+      <div class="col-md-6 col-lg-4 reveal"><div class="habit-card"><div class="habit-icon" style="background:rgba(232,165,152,.25);color:#a84848"><i class="bi bi-emoji-smile"></i></div><h5>Make It Enjoyable</h5><p>You're far more likely to sustain habits you enjoy. Pair exercise with a podcast you love.</p></div></div>
+    </div>
+  </div>
+</section>
+<section id="checklist">
+  <div class="container">
+    <div class="row justify-content-center mb-5 text-center"><div class="col-lg-7 reveal"><span class="section-label">Daily Checklist</span><h2 class="section-title">A Simple Mental Health Checklist</h2></div></div>
+    <div class="row"><div class="col-lg-8 mx-auto reveal">
+      <div class="check-item"><i class="bi bi-check-circle"></i><span>Did I get at least 7 hours of sleep last night?</span></div>
+      <div class="check-item"><i class="bi bi-check-circle"></i><span>Have I eaten regular, balanced meals today?</span></div>
+      <div class="check-item"><i class="bi bi-check-circle"></i><span>Have I moved my body for at least 20–30 minutes?</span></div>
+      <div class="check-item"><i class="bi bi-check-circle"></i><span>Have I spent meaningful time with another person?</span></div>
+      <div class="check-item"><i class="bi bi-check-circle"></i><span>Have I done something creative or enjoyable just for me?</span></div>
+      <div class="check-item"><i class="bi bi-check-circle"></i><span>Have I taken at least 5–10 minutes away from screens?</span></div>
+      <div class="check-item"><i class="bi bi-check-circle"></i><span>Have I noticed and named how I'm feeling emotionally today?</span></div>
+      <div class="check-item"><i class="bi bi-check-circle"></i><span>Is there something I'm carrying alone that I should share?</span></div>
+      <div class="check-item"><i class="bi bi-check-circle"></i><span>Am I being kind to myself — the way I'd be kind to a friend?</span></div>
+    </div></div>
+  </div>
+</section>
+{% endblock %}

@@ -1,0 +1,134 @@
+{% extends "mentalapp/base.html" %}
+{% block title %}Book Appointment — MindWell{% endblock %}
+
+{% block extra_css %}
+
+<style>
+
+.appointment-hero{
+background:linear-gradient(135deg,var(--deep) 0%,#2a4a42 60%,var(--sage) 100%);
+padding:110px 0;
+text-align:center;
+color:#fff;
+}
+
+.appointment-hero h1{
+font-size:clamp(2rem,5vw,3.5rem);
+font-weight:800;
+}
+
+.appointment-box{
+background:#fff;
+border-radius:20px;
+padding:3rem;
+max-width:720px;
+margin:-80px auto 80px auto;
+box-shadow:0 20px 60px rgba(0,0,0,.08);
+border:1px solid rgba(74,124,111,.1);
+}
+
+.form-label{
+font-weight:600;
+color:var(--deep);
+}
+
+.form-control, .form-select{
+border-radius:12px;
+padding:.7rem .9rem;
+border:1px solid rgba(0,0,0,.12);
+}
+
+.book-btn{
+background:var(--sage);
+color:#fff;
+border:none;
+padding:.75rem 2rem;
+border-radius:40px;
+font-weight:600;
+transition:.25s;
+}
+
+.book-btn:hover{
+background:var(--deep);
+}
+
+</style>
+{% endblock %}
+
+
+{% block content %}
+
+<section class="appointment-hero">
+<div class="container">
+<h1>Book a Mental Health Appointment</h1>
+<p style="opacity:.8;margin-top:10px">
+Speak with a counselor and take the next step toward mental wellness.
+</p>
+</div>
+</section>
+
+
+<div class="container">
+<div class="appointment-box">
+
+<form method="POST">
+{% csrf_token %}
+
+<div class="row g-3">
+
+<div class="col-md-6">
+<label class="form-label">Full Name</label>
+<input type="text" name="name" class="form-control" required>
+</div>
+
+<div class="col-md-6">
+<label class="form-label">Email</label>
+<input type="email" name="email" class="form-control" required>
+</div>
+
+<div class="col-md-6">
+<label class="form-label">Phone Number</label>
+<input type="tel" name="phone" class="form-control" required>
+</div>
+
+<div class="col-md-6">
+<label class="form-label">Preferred Date</label>
+<input type="date" name="date" class="form-control" required>
+</div>
+
+<div class="col-md-6">
+<label class="form-label">Preferred Time</label>
+<input type="time" name="time" class="form-control" required>
+</div>
+
+<div class="col-md-6">
+<label class="form-label">Service</label>
+<select name="service" class="form-select">
+<option>Counseling Session</option>
+<option>Anxiety Support</option>
+<option>Depression Therapy</option>
+<option>Relationship Counseling</option>
+<option>Stress Management</option>
+<option>Other(Elaborate below.)</option>
+</select>
+</div>
+
+<div class="col-12">
+<label class="form-label">Message (Optional)</label>
+<textarea name="message" rows="4" class="form-control"></textarea>
+</div>
+
+<div class="col-12 text-center mt-4">
+<button type="submit" class="book-btn">
+Book Appointment
+</button>
+</div>
+
+</div>
+
+</form>
+
+</div>
+</div>
+
+{% endblock %}

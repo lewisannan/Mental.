@@ -1,0 +1,81 @@
+{% extends "mentalapp/base.html" %}
+{% load static %}
+{% block title %}Prevention Strategies — MindWell{% endblock %}
+{% block nav_prevention %}active-page{% endblock %}
+{% block extra_css %}
+    <style>
+  #prevention{padding:90px 0;background:var(--cream)}
+  .prev-card{background:#fff;border-radius:20px;padding:2.2rem 2rem;height:100%;position:relative;overflow:hidden;border:1px solid rgba(74,124,111,.1);transition:all .3s}
+  .prev-card::after{content:'';position:absolute;top:0;left:0;width:100%;height:4px;background:linear-gradient(90deg,var(--sage),var(--sage-lt));opacity:0;transition:opacity .3s}
+  .prev-card:hover{box-shadow:0 16px 48px rgba(74,124,111,.15);transform:translateY(-5px)}
+  .prev-card:hover::after{opacity:1}
+  .prev-num{font-family:'Playfair Display',serif;font-size:3rem;font-weight:900;color:rgba(74,124,111,.12);line-height:1;margin-bottom:.5rem}
+  .prev-card h5{color:var(--deep);font-size:1.05rem;margin-bottom:.55rem}
+  .prev-card p{color:var(--muted);font-size:.9rem;line-height:1.65;margin:0}
+  #lifestyle{background:var(--deep);padding:90px 0}
+  .life-item{background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.08);border-radius:14px;padding:1.4rem;display:flex;gap:1rem;align-items:flex-start;margin-bottom:.8rem;transition:background .25s}
+  .life-item:hover{background:rgba(111,173,160,.15)}
+  .life-item i{font-size:1.4rem;color:var(--warm);flex-shrink:0;margin-top:2px}
+  .life-item h6{color:#fff;margin-bottom:.2rem;font-size:.96rem}
+  .life-item p{color:rgba(255,255,255,.55);font-size:.86rem;margin:0}
+  #early{background:#f0ebe0;padding:80px 0}
+  .early-banner{background:linear-gradient(135deg,var(--sage),#2a5e52);border-radius:24px;padding:3.5rem;color:#fff}
+    </style>
+
+{% endblock %}
+{% block content %}
+<div class="page-hero">
+  <div class="container position-relative">
+    <span class="badge-pill">Protection</span>
+    <h1>Preventing Mental Health Decline</h1>
+    <p>Consistent lifestyle habits and proactive strategies can significantly protect and strengthen your mental well-being.</p>
+  </div>
+</div>
+<section id="prevention">
+  <div class="container">
+    <div class="row justify-content-center mb-5 text-center"><div class="col-lg-7 reveal"><span class="section-label">10 Evidence-Based Strategies</span><h2 class="section-title">Ways to Protect Your Mental Health</h2></div></div>
+    <div class="row g-4">
+      <div class="col-md-6 col-lg-4 reveal"><div class="prev-card"><div class="prev-num">01</div><h5>Build Strong Social Connections</h5><p>Invest in meaningful relationships. Loneliness is a significant risk factor for mental illness. Regular quality time with people you trust acts as a buffer against stress.</p></div></div>
+      <div class="col-md-6 col-lg-4 reveal"><div class="prev-card"><div class="prev-num">02</div><h5>Prioritize Quality Sleep</h5><p>Sleep and mental health are deeply interlinked. Aim for 7–9 hours nightly. A consistent sleep routine helps your brain repair itself.</p></div></div>
+      <div class="col-md-6 col-lg-4 reveal"><div class="prev-card"><div class="prev-num">03</div><h5>Exercise Regularly</h5><p>Physical activity releases endorphins and reduces cortisol. Even 30 minutes of moderate movement five days a week significantly reduces depression and anxiety.</p></div></div>
+      <div class="col-md-6 col-lg-4 reveal"><div class="prev-card"><div class="prev-num">04</div><h5>Eat a Balanced Diet</h5><p>The gut-brain axis is real. Diets rich in whole grains, vegetables, and healthy fats support neurotransmitter production. Limit alcohol and ultra-processed foods.</p></div></div>
+      <div class="col-md-6 col-lg-4 reveal"><div class="prev-card"><div class="prev-num">05</div><h5>Practice Mindfulness &amp; Meditation</h5><p>Regular mindfulness practice rewires the brain's stress response. Even 10 minutes daily can measurably lower anxiety and improve emotional regulation.</p></div></div>
+      <div class="col-md-6 col-lg-4 reveal"><div class="prev-card"><div class="prev-num">06</div><h5>Limit Screen Time</h5><p>Excessive social media use correlates with higher anxiety and depression. Set boundaries, schedule device-free time, and curate your digital environment.</p></div></div>
+      <div class="col-md-6 col-lg-4 reveal"><div class="prev-card"><div class="prev-num">07</div><h5>Seek Professional Help Early</h5><p>Don't wait for a crisis. Therapy — including CBT, DBT, and talk therapy — is proven to build resilience and prevent conditions from worsening.</p></div></div>
+      <div class="col-md-6 col-lg-4 reveal"><div class="prev-card"><div class="prev-num">08</div><h5>Develop Healthy Coping Skills</h5><p>Learn your stress triggers and build a toolkit of healthy responses — journaling, deep breathing, time in nature, or talking with someone you trust.</p></div></div>
+      <div class="col-md-6 col-lg-4 reveal"><div class="prev-card"><div class="prev-num">09</div><h5>Find Purpose &amp; Meaning</h5><p>Having a sense of purpose — through work, volunteering, or creativity — is one of the most protective factors for long-term mental well-being.</p></div></div>
+      <div class="col-md-6 col-lg-4 reveal"><div class="prev-card"><div class="prev-num">10</div><h5>Reduce Substance Use</h5><p>Alcohol and drugs worsen mental health over time. Reducing or eliminating substance use can dramatically improve mood stability and clarity.</p></div></div>
+    </div>
+  </div>
+</section>
+<section id="lifestyle">
+  <div class="container">
+    <div class="row justify-content-center mb-5 text-center"><div class="col-lg-7 reveal"><span class="section-label" style="color:var(--sage-lt)">Daily Habits</span><h2 class="section-title text-white">Small Daily Actions That Add Up</h2></div></div>
+    <div class="row g-3">
+      <div class="col-lg-6 reveal">
+        <div class="life-item"><i class="bi bi-sunrise"></i><div><h6>Morning Grounding Routine</h6><p>Start each day with 5 minutes of breathing, stretching, or gratitude before reaching for your phone.</p></div></div>
+        <div class="life-item"><i class="bi bi-water"></i><div><h6>Stay Hydrated</h6><p>Dehydration directly affects mood and cognitive function. Drink at least 8 glasses of water daily.</p></div></div>
+        <div class="life-item"><i class="bi bi-tree"></i><div><h6>Spend Time Outdoors</h6><p>Even 20 minutes outside in natural light significantly lowers cortisol and boosts serotonin.</p></div></div>
+      </div>
+      <div class="col-lg-6 reveal">
+        <div class="life-item"><i class="bi bi-journal-text"></i><div><h6>Evening Journaling</h6><p>Write three things you're grateful for each evening — proven to shift the brain toward a more positive baseline.</p></div></div>
+        <div class="life-item"><i class="bi bi-phone-flip"></i><div><h6>Device-Free Wind Down</h6><p>Power down screens 60 minutes before bed. Blue light suppresses melatonin and keeps your stress response activated.</p></div></div>
+        <div class="life-item"><i class="bi bi-chat-heart"></i><div><h6>Connect with One Person Daily</h6><p>A meaningful conversation — even brief — builds social resilience that protects long-term mental health.</p></div></div>
+      </div>
+    </div>
+  </div>
+</section>
+<section id="early">
+  <div class="container">
+    <div class="early-banner reveal">
+      <div class="row align-items-center gy-4">
+        <div class="col-lg-8">
+          <h3 style="color:#fff">Early Intervention Changes Outcomes</h3>
+          <p style="color:rgba(255,255,255,.75);line-height:1.75;margin-bottom:1.5rem">Research consistently shows that seeking help early leads to significantly better outcomes and shorter recovery times. Don't wait.</p>
+          <a href="{% url 'mentalapp:resources' %}" class="btn-outline-w">Find Support Resources</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+{% endblock %}
